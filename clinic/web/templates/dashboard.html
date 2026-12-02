@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  <div class="card stat"><span>{{ rows|length }}</span>Appointments today</div>
+  <div class="card stat"><span>{{ n_patients }}</span>Patients</div>
+  <div class="card stat"><span>{{ n_doctors }}</span>Doctors</div>
+</div>
+<div class="card">
+  <div class="row-between"><h2>Today's schedule ({{ today }})</h2>
+    <a class="btn" href="{{ url_for('book') }}">+ Book appointment</a></div>
+  {% include "_appt_table.html" %}
+</div>
+{% endblock %}

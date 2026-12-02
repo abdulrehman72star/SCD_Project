@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h1>Create user account</h1>
+<div class="card narrow">
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <label>Username <input name="username" required maxlength="30"></label>
+    <label>Password (min 6 characters) <input name="password" type="password" minlength="6" required></label>
+    <label>Role <select name="role"><option value="receptionist">receptionist</option><option value="admin">admin</option></select></label>
+    <button class="btn" type="submit">Create user</button>
+  </form>
+</div>
+{% endblock %}

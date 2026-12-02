@@ -1,0 +1,17 @@
+digraph G { rankdir=LR; pad=0.4; splines=false; nodesep=0.25; ranksep=2.2; fontname="Helvetica";
+ node [fontname="Helvetica", fontsize=11]; edge [arrowhead=none];
+ Rec [label="Receptionist\n(actor)", shape=box, style=filled, fillcolor="#E8F0FE"];
+ Adm [label="Admin\n(actor)", shape=box, style=filled, fillcolor="#E8F0FE"];
+ subgraph cluster_sys { label="Clinic Appointment Management System"; style=rounded; fontsize=13; color="#2E5BBA";
+  node [shape=ellipse, style=filled, fillcolor="#FFFFFF"];
+  Adm1 [label="Add Doctor"]; Adm2 [label="Create User Account"]; Adm3 [label="View Reports"];
+  L [label="Login / Logout"];
+  U1 [label="Register Patient"]; U2 [label="Search Patients"]; U3 [label="Book Appointment"];
+  U4 [label="Check Available Slots"]; U5 [label="Reschedule Appointment"]; U6 [label="Cancel Appointment"];
+  U7 [label="Complete Appointment"]; U8 [label="View Schedule / History"];
+ }
+ Adm -> Adm1; Adm -> Adm2; Adm -> Adm3; Adm -> L;
+ Rec -> L; Rec -> U1; Rec -> U2; Rec -> U3; Rec -> U5; Rec -> U6; Rec -> U7; Rec -> U8;
+ U3 -> U4 [arrowhead=open, style=dashed, label="«include»", fontsize=9];
+ Adm -> Rec [arrowhead=empty, constraint=false, style=solid];
+}

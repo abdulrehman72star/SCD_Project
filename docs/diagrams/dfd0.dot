@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+ Rec [label="Receptionist", shape=box]; Adm [label="Admin", shape=box];
+ P [label="0\nClinic Appointment\nManagement System", shape=circle, style=filled, fillcolor="#E8F0FE", width=2];
+ Rec -> P [label="login, patient data,\nbooking / cancel requests"]; P -> Rec [label="confirmations,\nschedules, errors"];
+ Adm -> P [label="doctor data, user accounts,\nreport requests"]; P -> Adm [label="summary reports"];
+}

@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor U as Receptionist
+  participant CLI as ClinicCLI
+  participant AS as AppointmentService
+  participant PS as PatientService
+  participant DS as DoctorService
+  participant AR as AppointmentRepository
+  participant DB as SQLite
+  U->>CLI: Choose "Book appointment" + inputs
+  CLI->>AS: book(patient_id, doctor_id, date, time, reason)
+  AS->>PS: get(patient_id)
+  PS-->>AS: Patient
+  AS->>DS: get(doctor_id)
+  DS-->>AS: Doctor
+  AS->>AS: validate date/time, check shift
+  AS->>AR: is_slot_taken(doctor, date, time)
+  AR->>DB: SELECT ...
+  DB-->>AR: no row
+  AR-->>AS: False
+  AS->>AR: add(Appointment)
+  AR->>DB: INSERT appointment
+  DB-->>AR: new id
+  AR-->>AS: Appointment (id)
+  AS-->>CLI: Appointment
+  CLI-->>U: "Booked appointment #id"

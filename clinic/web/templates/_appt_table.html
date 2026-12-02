@@ -1,0 +1,12 @@
+{% if rows %}
+<div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.a.id }}</td><td>{{ r.a.time }}</td>
+        <td><a href="{{ url_for('patient_history', patient_id=r.patient.id) }}">{{ r.patient.name }}</a></td>
+        <td>{{ r.doctor.name }}</td><td>{{ r.a.reason or '—' }}</td>
+        <td><span class="badge {{ r.a.status.value }}">{{ r.a.status.value }}</span></td></tr>
+  {% endfor %}
+  </tbody></table></div>
+{% else %}<p class="muted">No appointments.</p>{% endif %}

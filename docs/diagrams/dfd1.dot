@@ -1,0 +1,22 @@
+digraph G { rankdir=TB; nodesep=0.5; ranksep=0.9; fontname="Helvetica"; node [fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+ Rec [label="Receptionist", shape=box]; Adm [label="Admin", shape=box];
+ P1 [label="1.0\nAuthenticate\nUsers", shape=circle, style=filled, fillcolor="#E8F0FE"];
+ P2 [label="2.0\nManage\nPatients", shape=circle, style=filled, fillcolor="#E8F0FE"];
+ P3 [label="3.0\nManage\nDoctors", shape=circle, style=filled, fillcolor="#E8F0FE"];
+ P4 [label="4.0\nManage\nAppointments", shape=circle, style=filled, fillcolor="#E8F0FE"];
+ P5 [label="5.0\nGenerate\nReports", shape=circle, style=filled, fillcolor="#E8F0FE"];
+ D1 [label="D1  Users", shape=cds, style=filled, fillcolor="#FFF6E5"];
+ D2 [label="D2  Patients", shape=cds, style=filled, fillcolor="#FFF6E5"];
+ D3 [label="D3  Doctors", shape=cds, style=filled, fillcolor="#FFF6E5"];
+ D4 [label="D4  Appointments", shape=cds, style=filled, fillcolor="#FFF6E5"];
+ {rank=same; Rec; Adm;}
+ {rank=same; P1; P2; P3; P4; P5;}
+ {rank=same; D1; D2; D3; D4;}
+ Rec -> P1 [label="credentials"]; Adm -> P1 [label="credentials,\nnew accounts"];
+ P1 -> D1 [dir=both, label="verify / store"];
+ Rec -> P2 [label="patient details"]; P2 -> D2 [dir=both, label="save / query"];
+ Adm -> P3 [label="doctor details"]; P3 -> D3 [dir=both, label="save / query"];
+ Rec -> P4 [label="booking requests"]; P4 -> Rec [label="confirmation / errors"];
+ D2 -> P4 [label="patient"]; D3 -> P4 [label="shift"]; P4 -> D4 [dir=both, label="save / check slots"];
+ Adm -> P5 [label="report request"]; D4 -> P5 [label="appointment data"]; D3 -> P5; P5 -> Adm [label="summary"];
+}

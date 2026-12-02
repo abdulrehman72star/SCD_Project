@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<h1>Appointments</h1>
+<div class="card">
+  <form method="get" class="inline"><label>Date <input type="date" name="date" value="{{ day }}"></label>
+    <button class="btn ghost" type="submit">View</button></form>
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.a.id }}</td><td>{{ r.a.time }}</td>
+        <td><a href="{{ url_for('patient_history', patient_id=r.patient.id) }}">{{ r.patient.name }}</a></td>
+        <td>{{ r.doctor.name }}</td><td>{{ r.a.reason or '—' }}</td>
+        <td><span class="badge {{ r.a.status.value }}">{{ r.a.status.value }}</span></td>
+        <td>{% if r.a.status.value == 'scheduled' %}
+          <div class="actions">
+            <form method="post" action="{{ url_for('appointment_action', appt_id=r.a.id, action='complete') }}">
+              <input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="date" value="{{ day }}">
+              <button class="btn small" type="submit">Complete</button></form>
+            <form method="post" action="{{ url_for('appointment_action', appt_id=r.a.id, action='cancel') }}"
+                  onsubmit="return confirm('Cancel this appointment?')">
+              <input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="date" value="{{ day }}">
+              <button class="btn small danger" type="submit">Cancel</button></form>
+            <details><summary class="btn small ghost">Reschedule</summary>
+              <form method="post" action="{{ url_for('appointment_action', appt_id=r.a.id, action='reschedule') }}" class="resched">
+                <input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="date" value="{{ day }}">
+                <input type="date" name="new_date" min="{{ today }}" required>
+                <input type="time" name="new_time" step="1800" required>
+                <button class="btn small" type="submit">Move</button></form></details>
+          </div>{% else %}—{% endif %}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}<p class="muted">No appointments on {{ day }}.</p>{% endif %}
+</div>
+{% endblock %}

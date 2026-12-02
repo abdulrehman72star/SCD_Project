@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Book appointment{% endblock %}
+{% block content %}
+<h1>Book appointment</h1>
+<div class="card narrow">
+  <form method="get" id="find">
+    <label>Patient
+      <select name="patient_id" required>
+        <option value="">Select patient…</option>
+        {% for p in patients %}<option value="{{ p.id }}" {{ 'selected' if sel_patient|string == p.id|string }}>{{ p.name }} ({{ p.phone }})</option>{% endfor %}
+      </select></label>
+    <label>Doctor
+      <select name="doctor_id" required>
+        <option value="">Select doctor…</option>
+        {% for d in doctors %}<option value="{{ d.id }}" {{ 'selected' if sel_doctor|string == d.id|string }}>{{ d.name }} — {{ d.specialization }} ({{ d.start_time }}–{{ d.end_time }})</option>{% endfor %}
+      </select></label>
+    <label>Date <input type="date" name="date" min="{{ today }}" value="{{ sel_date }}" required></label>
+    <button class="btn ghost" type="submit">Show available slots</button>
+  </form>
+  {% if sel_doctor and sel_date %}
+  <hr>
+  {% if slots %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="patient_id" value="{{ sel_patient }}">
+    <input type="hidden" name="doctor_id" value="{{ sel_doctor }}">
+    <input type="hidden" name="date" value="{{ sel_date }}">
+    <p><strong>Available slots on {{ sel_date }}</strong></p>
+    <div class="slots">{% for s in slots %}
+      <label class="slot"><input type="radio" name="time" value="{{ s }}" required><span>{{ s }}</span></label>{% endfor %}
+    </div>
+    <label>Reason <input name="reason" maxlength="200" value="{{ reason }}"></label>
+    <button class="btn" type="submit" {{ 'disabled' if not sel_patient }}>Confirm booking</button>
+    {% if not sel_patient %}<p class="muted">Select a patient above first.</p>{% endif %}
+  </form>
+  {% else %}<p class="muted">No free slots for this doctor on that date.</p>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}

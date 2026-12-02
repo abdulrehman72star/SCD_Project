@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<div class="stats">
+  <div class="card stat"><span>{{ s.total }}</span>Total appointments</div>
+  {% for status in ['scheduled','completed','cancelled'] %}
+  <div class="card stat"><span>{{ s.by_status.get(status, 0) }}</span>{{ status|capitalize }}</div>{% endfor %}
+</div>
+<div class="card"><h2>Active appointments per doctor</h2>
+  {% set top = (s.by_doctor|map(attribute=1)|max) if s.by_doctor else 0 %}
+  {% for name, n in s.by_doctor %}
+  <div class="bar-row"><span class="bar-label">{{ name }}</span>
+    <div class="bar"><div style="width: {{ (n / top * 100) if top else 0 }}%"></div></div><span>{{ n }}</span></div>
+  {% else %}<p class="muted">No doctors yet.</p>{% endfor %}
+</div>
+{% endblock %}

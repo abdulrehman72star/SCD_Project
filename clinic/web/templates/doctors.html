@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+<h1>Doctors</h1>
+<div class="grid2">
+  {% if user.role.value == 'admin' %}
+  <div class="card"><h2>Add doctor</h2>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+      <label>Name <input name="name" required></label>
+      <label>Specialization <input name="specialization" required></label>
+      <label>Shift start <input name="start" type="time" step="1800" value="09:00" required></label>
+      <label>Shift end <input name="end" type="time" step="1800" value="17:00" required></label>
+      <button class="btn" type="submit">Add doctor</button>
+    </form></div>
+  {% endif %}
+  <div class="card"><h2>Our doctors</h2>
+    {% if doctors %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Shift</th></tr></thead>
+      <tbody>{% for d in doctors %}<tr><td>{{ d.id }}</td><td>{{ d.name }}</td><td>{{ d.specialization }}</td>
+        <td>{{ d.start_time }}–{{ d.end_time }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p class="muted">No doctors yet. {% if user.role.value == 'admin' %}Add one on the left.{% else %}Ask an admin to add doctors.{% endif %}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

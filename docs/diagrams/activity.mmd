@@ -1,0 +1,15 @@
+flowchart TD
+  S([Start]) --> A[Enter patient ID, doctor ID, date, time]
+  A --> B{Input valid?}
+  B -- No --> E1[Show validation error] --> End1([End])
+  B -- Yes --> C{Patient and doctor exist?}
+  C -- No --> E2[Show not-found error] --> End1
+  C -- Yes --> D{Time within doctor shift?}
+  D -- No --> E3[Show outside-shift error] --> End1
+  D -- Yes --> F{Slot already booked?}
+  F -- Yes --> E4[Show slot-taken error] --> End1
+  F -- No --> G{Time in the past?}
+  G -- Yes --> E5[Show past-time error] --> End1
+  G -- No --> H[Save appointment as SCHEDULED]
+  H --> I[Display confirmation with appointment ID]
+  I --> End2([End])
